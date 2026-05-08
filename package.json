@@ -1,5 +1,5 @@
 {
-  "name": "pi-wsl-images",
+  "name": "@lumendigitaldev/pi-wsl-images",
   "version": "0.1.0",
   "description": "WSL image paste support for pi using the Windows clipboard",
   "type": "module",
