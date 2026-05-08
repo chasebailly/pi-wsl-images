@@ -1,24 +1,38 @@
 # pi-wsl-images
 
-Project-local pi extension that makes **Alt+V** in **pi running inside WSL** pull an image from the **Windows clipboard**, write it to a temp `.png`, and insert a placeholder like `[Image #1]` into the pi editor.
-It overrides pi's built-in image-paste behavior at the editor level, so it avoids shortcut-conflict warnings.
+A pi extension for **WSL** that makes **Alt+V** paste an image from the **Windows clipboard** into pi.
 
-## Install / use
+Instead of showing the temp file path in the editor, it inserts placeholders like `[Image #1]`, then replaces them with the real temp image paths when you submit.
 
-This repo uses pi's project-local auto-discovery:
+## Install
 
-- extension path: `.pi/extensions/pi-wsl-images/index.ts`
+Install globally so it works with pi anywhere in WSL:
 
-Run pi from this folder, then use:
+```bash
+pi install /home/chase/Github/pi-wsl-images
+```
 
-- `Alt+V` to paste a Windows clipboard image into pi as `[Image #n]`
-- `/wsl-paste-image` to test the pipeline manually
-- `/reload` after editing the extension
+After changes during development, run:
+
+```bash
+/reload
+```
+
+or restart pi.
+
+## Use
+
+- `Alt+V` — paste a Windows clipboard image into pi as `[Image #n]`
+- `/wsl-paste-image` — test the clipboard pipeline manually
+
+## How it works
+
+- Reads the native Windows clipboard via `powershell.exe`
+- Writes the image to the WSL temp directory as `.png`
+- Inserts `[Image #n]` in the editor
+- Replaces placeholders with real temp image paths at submit time
 
 ## Notes
 
 - Intended for **WSL** only
-- Uses `powershell.exe` to read the native Windows clipboard
-- Writes images to the WSL temp directory as `.png`
-- Replaces `[Image #n]` placeholders with the real temp image paths at submit time
 - If `Alt+V` does not reach pi in your terminal, use `/wsl-paste-image` first to verify the clipboard pipeline

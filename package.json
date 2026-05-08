@@ -1,0 +1,20 @@
+{
+  "name": "pi-wsl-images",
+  "version": "0.1.0",
+  "description": "WSL image paste support for pi using the Windows clipboard",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "files": [
+    "extensions",
+    "README.md",
+    "cover.png"
+  ],
+  "pi": {
+    "extensions": ["./extensions/pi-wsl-images/index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}
