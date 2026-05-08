@@ -5,13 +5,22 @@
   "type": "module",
   "license": "MIT",
   "keywords": ["pi-package"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumendigitaldev/pi-wsl-images.git"
+  },
+  "homepage": "https://github.com/lumendigitaldev/pi-wsl-images#readme",
+  "bugs": {
+    "url": "https://github.com/lumendigitaldev/pi-wsl-images/issues"
+  },
   "files": [
     "extensions",
     "README.md",
     "cover.png"
   ],
   "pi": {
-    "extensions": ["./extensions/pi-wsl-images/index.ts"]
+    "extensions": ["./extensions/pi-wsl-images/index.ts"],
+    "image": "https://raw.githubusercontent.com/lumendigitaldev/pi-wsl-images/main/cover.png"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
