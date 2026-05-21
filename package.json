@@ -1,7 +1,7 @@
 {
   "name": "@lumendigitaldev/pi-wsl-images",
   "version": "1.0.1",
-  "description": "WSL image paste support for pi using the Windows clipboard",
+  "description": "[Alt+V] WSL image paste support for pi using the Windows clipboard",
   "type": "module",
   "license": "MIT",
   "keywords": ["pi-package"],
