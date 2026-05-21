@@ -6,19 +6,19 @@ Instead of showing the temp file path in the editor, it inserts placeholders lik
 
 ## Install
 
-Install globally so it works with pi anywhere in WSL:
+Install from npm so it works with pi anywhere in WSL:
 
 ```bash
-pi install /home/chase/Github/pi-wsl-images
+pi install npm:@lumendigitaldev/pi-wsl-images
 ```
 
-After changes during development, run:
+For local development from this repo, run:
 
 ```bash
-/reload
+pi install .
 ```
 
-or restart pi.
+After changes during development, run `/reload` or restart pi.
 
 ## Use
 
@@ -29,7 +29,7 @@ or restart pi.
 
 - Reads the native Windows clipboard via `powershell.exe`
 - Writes the image to the WSL temp directory as `.png`
-- Inserts `[Image #n]` in the editor
+- Inserts `[Image #n]` in the editor, with numbering reset for each submitted message
 - Replaces placeholders with real temp image paths at submit time
 
 ## Notes

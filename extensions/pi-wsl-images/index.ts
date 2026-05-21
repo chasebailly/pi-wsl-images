@@ -134,6 +134,13 @@ export default function (pi: ExtensionAPI) {
 
 	pi.on("input", async (event) => {
 		const transformed = replaceImagePlaceholders(event.text, placeholders);
+		const hadPlaceholders = placeholders.size > 0;
+
+		if (hadPlaceholders) {
+			placeholders.clear();
+			nextImageNumber.value = 1;
+		}
+
 		if (transformed === event.text) return { action: "continue" };
 		return { action: "transform", text: transformed };
 	});
